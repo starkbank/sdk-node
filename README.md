@@ -34,6 +34,7 @@ is as easy as sending a text message to your client!
     - [Invoices](#create-invoices): Reconciled receivables (dynamic Pix QR Codes)
     - [DynamicBrcode](#create-dynamicbrcodes): Simplified reconciled receivables (dynamic Pix QR Codes)
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, DynamicBrcodes, manual Pix, etc)
+    - [FixedInvestments](#create-fixedinvestments): Apply your balance in a CDI-indexed digital fixed income product
     - [Boletos](#create-boletos): Boleto receivables
     - [BoletoHolmes](#investigate-a-boleto): Boleto receivables investigator
     - [BrcodePayments](#pay-a-br-code): Pay Pix QR Codes
@@ -1011,6 +1012,132 @@ const starkbank = require('starkbank');
 (async() => {
     let deposit = await starkbank.deposit.log.get('5400193516175360')
     console.log(deposit);
+})();
+```
+
+## Create FixedInvestments
+
+You can apply your account balance in a CDI-indexed digital fixed income product by creating FixedInvestments.
+Investments can only be created on business days, from 10 AM to 4 PM, Brasília time (GMT-3), and the minimum amount is R$ 1,000.00.
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let investments = await starkbank.fixedInvestment.create([
+        new starkbank.FixedInvestment({
+            amount: 100000,
+            type: 'deposit',
+            tags: ['reserve'],
+        }),
+    ]);
+
+    for (let investment of investments) {
+        console.log(investment);
+    }
+})();
+```
+
+## Query FixedInvestments
+
+You can query multiple FixedInvestments according to filters:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let investments = await starkbank.fixedInvestment.query({
+        after: '2026-11-01',
+        before: '2026-11-30',
+        status: ['active', 'voided'],
+        limit: 10,
+    });
+
+    for await (let investment of investments) {
+        console.log(investment);
+    }
+})();
+```
+
+## Get a FixedInvestment
+
+After its creation, information on a FixedInvestment may be retrieved by its id:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let investment = await starkbank.fixedInvestment.get('5747122364219392');
+    console.log(investment);
+})();
+```
+
+## Withdraw from FixedInvestments
+
+You can withdraw from one or more FixedInvestments by setting the amount that remains in each of them. The difference is withdrawn.
+Send 0 to withdraw everything. A partial withdrawal must withdraw at least R$ 1,000.00 and leave at least R$ 1,000.00 in the investment.
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let investments = await starkbank.fixedInvestment.patch([
+        {id: '5747122364219392', amount: 500000},
+        {id: '4876029183098880', amount: 0},
+    ]);
+
+    for (let investment of investments) {
+        console.log(investment);
+    }
+})();
+```
+
+## Get the FixedInvestment position
+
+You can get the consolidated position of your FixedInvestments between two dates:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let position = await starkbank.fixedInvestment.position({
+        after: '2026-11-26',
+        before: '2027-11-26',
+    });
+
+    console.log(position);
+})();
+```
+
+## Query FixedInvestment logs
+
+Logs are pretty important to understand the life cycle of a FixedInvestment:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let logs = await starkbank.fixedInvestment.log.query({
+        investmentIds: ['5747122364219392'],
+        limit: 10,
+    });
+
+    for await (let log of logs) {
+        console.log(log);
+    }
+})();
+```
+
+## Get a FixedInvestment log
+
+You can get a single FixedInvestment log by its id:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let log = await starkbank.fixedInvestment.log.get('5188438454173696');
+    console.log(log);
 })();
 ```
 

@@ -170,6 +170,20 @@ exports.putMulti = async function (resource, entities, user = starkBank.user, qu
     );
 };
 
+exports.patchMulti = async function (resource, entities, user = starkBank.user, query = {}) {
+    return rest.patchMulti(
+        sdkVersion,
+        host,
+        apiVersion,
+        user,
+        resource,
+        entities,
+        language = starkBank.language,
+        timeout,
+        query
+    );
+};
+
 exports.postRaw = async function (path, payload, prefix = null, throwError, user = starkBank.user, { ...query } = {}) {
     return rest.postRaw(
         sdkVersion,

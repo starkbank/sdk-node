@@ -5,6 +5,7 @@
 ///<reference path='./brcodePayment/brcodePayment.d.ts' />
 ///<reference path='./darfPayment/darfPayment.d.ts' />
 ///<reference path='./deposit/deposit.d.ts' />
+///<reference path='./fixedInvestment/fixedInvestment.d.ts' />
 ///<reference path='./dynamicBrcode/dynamicBrcode.d.ts' />
 ///<reference path='./dictKey/dictKey.d.ts' />
 ///<reference path='./event/event.d.ts' />
