@@ -42,6 +42,7 @@ is as easy as sending a text message to your client!
     - [TaxPayments](#create-tax-payment): Pay taxes
     - [DarfPayments](#create-darf-payment): Pay DARFs
     - [PaymentPreviews](#preview-payment-information-before-executing-the-payment): Preview all sorts of payments
+    - [CostCenters](#create-a-costcenter): Manage the cost centers that approve your payment requests
     - [PaymentRequest](#create-payment-requests-to-be-approved-by-authorized-people-in-a-cost-center): Request a payment approval to a cost center
     - [CorporateHolders](#create-corporateholders): Manage cardholders
     - [CorporateCards](#create-corporatecards): Create virtual and/or physical cards
@@ -2031,6 +2032,118 @@ const starkbank = require('starkbank');
 ```
 
 **Note**: Instead of using PaymentPreview objects, you can also pass each request element in dictionary format
+
+## Create a CostCenter
+
+CostCenters group your payment requests. Each one defines who can view and create requests in it,
+the approval rules every request must satisfy before it is paid and an optional policy restricting
+which payment types and receivers are allowed.
+Approving, denying and scheduling payment requests is done exclusively in our website.
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let center = await starkbank.costCenter.create({
+        name: '#marketing',
+        selfApproval: false,
+        users: [
+            new starkbank.costCenter.User({
+                id: '5656565656565656',
+                type: 'member',
+                permissions: ['view', 'request', 'schedule']
+            }),
+            new starkbank.costCenter.User({
+                id: '4545454545454545',
+                type: 'member',
+                permissions: ['view']
+            })
+        ],
+        rules: [
+            new starkbank.costCenter.Rule({
+                name: 'Default',
+                amountTrigger: 1,
+                approvalsRequired: 1,
+                eligibles: [
+                    new starkbank.costCenter.Eligible({id: '4545454545454545', type: 'member'})
+                ]
+            })
+        ],
+        policy: new starkbank.costCenter.Policy({
+            paymentTypes: ['transfer', 'brcode-payment'],
+            allowedTaxIds: ['20.018.183/0001-80']
+        })
+    });
+
+    console.log(center);
+})();
+```
+
+**Note**: At least one rule must have an amountTrigger of 1 cent, so that every request activates at least one rule.
+
+**Note**: Instead of using costCenter.User, costCenter.Rule, costCenter.Eligible and costCenter.Policy objects, you can also pass each element in dictionary format
+
+## Query CostCenters
+
+You can search for cost centers by name, ids or both.
+Search matches may be spread across pages, so avoid the limit parameter when searching:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let centers = await starkbank.costCenter.query({search: '#marketing'});
+
+    for await (let center of centers) {
+        console.log(center);
+    }
+})();
+```
+
+## Get a CostCenter
+
+You can get a single cost center by its id:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let center = await starkbank.costCenter.get('5155165527080960', {expand: ['emailBoxes']});
+
+    console.log(center);
+})();
+```
+
+## Update a CostCenter
+
+You can update a cost center by its id. The parameters you do not send are kept unchanged,
+but users and rules replace the whole list and a partial policy clears the restrictions it leaves out:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let center = await starkbank.costCenter.update('5155165527080960', {
+        policy: new starkbank.costCenter.Policy({paymentTypes: ['transfer', 'boleto-payment']})
+    });
+
+    console.log(center);
+})();
+```
+
+## Delete a CostCenter
+
+You can delete a cost center by its id. Its pending payment requests are not canceled, so resolve them first:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let center = await starkbank.costCenter.delete('5155165527080960');
+
+    console.log(center);
+})();
+```
 
 ## Create payment requests to be approved by authorized people in a cost center
 

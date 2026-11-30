@@ -15,6 +15,7 @@
 ///<reference path='./invoice/invoice.d.ts' />
 ///<reference path='./paymentPreview/paymentPreview.d.ts' />
 ///<reference path='./paymentRequest/paymentRequest.d.ts' />
+///<reference path='./costCenter/costCenter.d.ts' />
 ///<reference path='./taxPayment/taxPayment.d.ts' />
 ///<reference path='./transaction/transaction.d.ts' />
 ///<reference path='./transfer/transfer.d.ts' />
