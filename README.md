@@ -57,6 +57,7 @@ is as easy as sending a text message to your client!
     - [Webhooks](#create-a-webhook-subscription): Configure your webhook endpoints and subscriptions
     - [WebhookEvents](#process-webhook-events): Manage webhook events
     - [WebhookEventAttempts](#query-failed-webhook-event-delivery-attempts-information): Query failed webhook event deliveries
+    - [PublicKeys](#query-stark-bank-public-keys): Query the public keys used by Stark Bank to sign its messages
     - [Workspaces](#create-a-new-workspace): Manage your accounts
 - [Request](#request): Send a custom request to Stark Bank. This can be used to access features that haven't been mapped yet.
 - [Handling errors](#handling-errors)
@@ -2876,6 +2877,25 @@ const starkbank = require('starkbank');
 (async() => {
     let attempt = await starkbank.event.attempt.get("1616161616161616")
     console.log(attempt);
+})();
+```
+
+## Query Stark Bank public keys
+
+Some of our responses, such as webhook messages, are signed with our private key. You can query the
+public keys used to verify these signatures. They are ordered from newest to oldest: the most recent one
+is currently in use by the API, and older ones can be used to verify older messages.
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let publicKeys = await starkbank.publicKey.query({ limit: 1 });
+
+    for await (let publicKey of publicKeys) {
+        console.log(publicKey.content);
+        console.log(publicKey.created);
+    }
 })();
 ```
 
