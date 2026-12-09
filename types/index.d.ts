@@ -9,6 +9,7 @@
 ///<reference path='./dictKey/dictKey.d.ts' />
 ///<reference path='./event/event.d.ts' />
 ///<reference path='./institution/institution.d.ts' />
+///<reference path='./publicKey/publicKey.d.ts' />
 ///<reference path='./invoice/invoice.d.ts' />
 ///<reference path='./invoicePullRequest/invoicePullRequest.d.ts' />
 ///<reference path='./invoicePullSubscription/invoicePullSubscription.d.ts' />
