@@ -17,6 +17,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 - PublicKey resource with query and page methods
 - BoletoCustomer resource
 - BoletoLink resource
+### Fixed
+- Event.parse verifying the signature with its own copy of the key check instead of starkcore's, so it follows starkcore's public key handling like CorporatePurchase.parse. It still raises starkbank.error.InvalidSignatureError, now with starkcore's message, and no longer reads or fills starkbank.cache['starkbank-public-key']
 
 ## [2.44.0] - 2026-10-28
 ### Fixed

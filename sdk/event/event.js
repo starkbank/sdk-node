@@ -1,9 +1,9 @@
 const error = require('../error.js');
 const rest = require('../utils/rest.js');
 const check = require('starkcore').check;
-const starkbank = require('../../index.js');
-const Ellipticcurve = require('starkbank-ecdsa');
+const verify = require('../utils/parse.js').verify;
 const Resource = require('starkcore').Resource;
+const starkcoreError = require('starkcore/starkcore/error.js');
 
 
 class Event extends Resource {
@@ -36,16 +36,6 @@ class Event extends Resource {
 
 exports.Event = Event;
 let resource = {'class': exports.Event, 'name': 'Event'};
-
-async function verifySignature(content, signature, user = starkbank.user, refresh = false) {
-    let publicKey = starkbank.cache['starkbank-public-key'];
-    if (!publicKey || refresh) {
-        let pem = await rest.getPublicKey(user);
-        publicKey = Ellipticcurve.PublicKey.fromPem(pem);
-        starkbank.cache['starkbank-public-key'] = publicKey;
-    }
-    return Ellipticcurve.Ecdsa.verify(content, signature, publicKey);
-}
 
 exports.get = async function (id, {user} = {}) {
     /**
@@ -191,16 +181,13 @@ exports.parse = async function ({content, signature, user} = {}) {
 
     let event = Object.assign(new Event(), JSON.parse(content)['event']);
     try {
-        signature = Ellipticcurve.Signature.fromBase64(signature);
+        await verify(content, signature, user);
     } catch (e) {
-        throw new error.InvalidSignatureError('The provided signature is not valid');
+        // starkcore raises its own class; callers catch starkbank.error.InvalidSignatureError
+        if (e instanceof starkcoreError.InvalidSignatureError) {
+            throw new error.InvalidSignatureError(e.message);
+        }
+        throw e;
     }
-
-    if (await verifySignature(content, signature, user)) {
-        return event;
-    }
-    if (await verifySignature(content, signature, user, true)) {
-        return event;
-    }
-    throw new error.InvalidSignatureError('Provided signature and content do not match Stark Bank public key');
+    return event;
 };
