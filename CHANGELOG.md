@@ -13,6 +13,10 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+### Changed
+- starkcore to v0.7.0, which verifies signatures against every Stark public key the API lists (up to 10), not only the newest
+### Fixed
+- Event.parse verifying the signature with its own copy of the key check instead of starkcore's, so it follows starkcore's public key handling like CorporatePurchase.parse. It still raises starkbank.error.InvalidSignatureError, now with starkcore's message, and no longer reads or fills starkbank.cache['starkbank-public-key']
 
 ## [2.44.0] - 2026-10-28
 ### Fixed
