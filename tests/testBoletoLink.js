@@ -1,14 +1,13 @@
 const assert = require('assert');
 const starkbank = require('../index.js');
-const generateExampleBoletosJson = require('./utils/boleto.js').generateExampleBoletosJson;
 
 starkbank.user = require('./utils/user').exampleProject;
 
 async function customerId() {
-    let boletos = await starkbank.boleto.create(generateExampleBoletosJson(1));
-    for await (let customer of await starkbank.boletoCustomer.query({taxId: boletos[0].taxId, limit: 1})) {
+    for await (let customer of await starkbank.boletoCustomer.query({limit: 1})) {
         return customer.id;
     }
+    assert.fail('no customer found');
 }
 
 async function errorCode(promise) {

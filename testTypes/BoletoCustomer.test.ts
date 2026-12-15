@@ -1,32 +1,41 @@
 ///<reference types="../types/" />
 import starkbank, { BoletoCustomer } from "starkbank";
 import assert from 'assert';
-const generateExampleBoletosJson = require('./utils/boleto.js').generateExampleBoletosJson;
 
 starkbank.user = require('./utils/user').exampleProject;
 
-async function queryOneCustomer(): Promise<[any, BoletoCustomer[]]> {
-    let boletos = await starkbank.boleto.create(generateExampleBoletosJson(1));
-    let customers: BoletoCustomer[] = [];
-    for await (let customer of await starkbank.boletoCustomer.query({ taxId: boletos[0].taxId, limit: 10 })) {
-        customers.push(customer);
+async function firstCustomer(): Promise<BoletoCustomer> {
+    for await (let customer of await starkbank.boletoCustomer.query({ limit: 3 })) {
+        return customer;
     }
-    return [boletos[0], customers];
+    throw new Error('no customer found');
 }
 
 describe('TestBoletoCustomerQuery', function(){
     jest.setTimeout(30000);
     it('test_success', async () => {
-        let [boleto, customers] = await queryOneCustomer();
-        assert(customers.length == 1);
-        assert(customers[0].taxId == boleto.taxId);
-        assert(typeof customers[0].id == 'string' && customers[0].id.length > 0);
+        let first = await firstCustomer();
+        let ids: string[] = [];
+        for await (let customer of await starkbank.boletoCustomer.query({ taxId: first.taxId, limit: 10 })) {
+            assert(customer.taxId == first.taxId);
+            ids.push(customer.id);
+        }
+        assert(ids.includes(first.id));
     });
 });
 
 describe('TestBoletoCustomerPage', function () {
     jest.setTimeout(30000);
     it('test_success', async () => {
+        let first = await firstCustomer();
+        let [page] = await starkbank.boletoCustomer.page({ taxId: first.taxId, limit: 10 });
+        for (let customer of page) {
+            assert(customer.taxId == first.taxId);
+        }
+        assert(page.map(customer => customer.id).includes(first.id));
+    });
+
+    it('test_cursor_success', async () => {
         let ids: string[] = [];
         let cursor: string | null = null;
         let page: BoletoCustomer[] | null = null;
@@ -47,11 +56,12 @@ describe('TestBoletoCustomerPage', function () {
 describe('TestBoletoCustomerGet', function(){
     jest.setTimeout(30000);
     it('test_success', async () => {
-        let [, customers] = await queryOneCustomer();
-        let customer = await starkbank.boletoCustomer.get(customers[0].id);
-        assert(customer.id == customers[0].id);
-        assert(customer.name == customers[0].name);
-        assert(customer.taxId == customers[0].taxId);
+        let first = await firstCustomer();
+        let customer = await starkbank.boletoCustomer.get(first.id);
+        assert(customer.id == first.id);
+        assert(customer.name == first.name);
+        assert(customer.taxId == first.taxId);
+        assert(customer.chargeCount != null);
     });
 });
 

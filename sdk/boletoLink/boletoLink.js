@@ -12,8 +12,8 @@ class BoletoLink extends Resource {
      * Creating it again for the same customer returns the same link.
      *
      * Attributes (return-only):
-     * @param id [string]: unique id of the link. ex: '5f0d3a7e9c1b4a2d8e6f0a1b2c3d4e5f'
-     * @param url [string]: payer page url. ex: 'https://boleto.starkbank.com/boletolink/5f0d3a7e9c1b4a2d8e6f0a1b2c3d4e5f'
+     * @param id [string]: unique id of the link. ex: '0a1b2c3d4e5f60718293a4b5c6d7e8f9'
+     * @param url [string]: payer page url. ex: 'https://my-workspace.sandbox.starkbank.com/boletolink/0a1b2c3d4e5f60718293a4b5c6d7e8f9'
      *
      */
     constructor({id = null, url = null}) {

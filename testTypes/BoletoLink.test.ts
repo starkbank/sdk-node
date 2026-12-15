@@ -1,13 +1,11 @@
 ///<reference types="../types/" />
 import starkbank from "starkbank";
 import assert from 'assert';
-const generateExampleBoletosJson = require('./utils/boleto.js').generateExampleBoletosJson;
 
 starkbank.user = require('./utils/user').exampleProject;
 
 async function customerId(): Promise<string> {
-    let boletos = await starkbank.boleto.create(generateExampleBoletosJson(1));
-    for await (let customer of await starkbank.boletoCustomer.query({ taxId: boletos[0].taxId, limit: 1 })) {
+    for await (let customer of await starkbank.boletoCustomer.query({ limit: 1 })) {
         return customer.id;
     }
     throw new Error('customer not found');

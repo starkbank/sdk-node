@@ -7,9 +7,9 @@ class BoletoCustomer extends Resource {
      *
      * BoletoCustomer object
      *
-     * @description The BoletoCustomer is the payer of your boletos, one per tax ID in your workspace.
-     * Each new boleto for that tax ID updates the customer's name and address.
-     * It is created by the Stark Bank API when a boleto is created and can only be retrieved.
+     * @description The payer of your boletos. A BoletoCustomer is created with the first boleto issued to a tax ID
+     * and updated with the name and address of the next boletos issued to it.
+     * Its id is what you need to create a BoletoLink.
      *
      * Attributes (return-only):
      * @param id [string]: unique id returned when the customer is created. ex: '5656565656565656'
@@ -19,10 +19,11 @@ class BoletoCustomer extends Resource {
      * @param phone [string]: payer phone, or null. ex: '+55 11 99999-9999'
      * @param tags [list of strings]: list of strings for tagging. ex: ['travel', 'food']
      * @param address [object]: payer address with streetLine1, streetLine2, district, city, zipCode and stateCode
+     * @param chargeCount [object]: number of boletos of this customer. Keys: "pending" and "overdue". ex: {"pending": 2, "overdue": 1}
      *
      */
     constructor({
-                    id = null, name = null, taxId = null, email = null, phone = null, tags = null, address = null
+                    id = null, name = null, taxId = null, email = null, phone = null, tags = null, address = null, chargeCount = null
                 }) {
         super(id);
         this.name = name;
@@ -31,6 +32,7 @@ class BoletoCustomer extends Resource {
         this.phone = phone;
         this.tags = tags;
         this.address = address;
+        this.chargeCount = chargeCount;
     }
 }
 
