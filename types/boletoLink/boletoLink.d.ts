@@ -1,0 +1,48 @@
+declare module 'starkbank' {
+
+    export class BoletoLink {
+        /**
+         *
+         * BoletoLink object
+         *
+         * @description The BoletoLink is a page where the payer sees every boleto issued to them.
+         * The link never expires and cannot be revoked: send it only to the payer.
+         * Creating it again for the same customer returns the same link.
+         *
+         * Attributes (return-only):
+         * @param id [string]: unique id of the link. ex: '5f0d3a7e9c1b4a2d8e6f0a1b2c3d4e5f'
+         * @param url [string]: payer page url. ex: 'https://boleto.starkbank.com/boletolink/5f0d3a7e9c1b4a2d8e6f0a1b2c3d4e5f'
+         *
+         */
+
+        readonly id: string
+        readonly url: string
+
+        constructor(params: { id?: string | null, url?: string | null })
+    }
+
+    export namespace boletoLink {
+
+        /**
+         *
+         * Create a BoletoLink
+         *
+         * @description Create the link to the payer page of a BoletoCustomer, optionally sending it by email
+         *
+         * Parameters (required):
+         * @param customerId [string]: BoletoCustomer unique id. ex: '5656565656565656'
+         *
+         * Parameters (optional):
+         * @param emails [list of strings, default null]: emails to send the link to. Each call sends it again. ex: ['tony@starkbank.com']
+         * @param user [Project object]: Project object. Not necessary if starkbank.user was set before function call
+         *
+         * Return:
+         * @returns BoletoLink object with updated attributes
+         *
+         */
+        function create(customerId: string, params?: {
+            emails?: string[] | null,
+            user?: Project | Organization | null
+        }): Promise<BoletoLink>;
+    }
+}
