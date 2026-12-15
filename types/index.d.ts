@@ -2,6 +2,8 @@
 ///<reference path='./boleto/boleto.d.ts' />
 ///<reference path='./boletoPayment/boletoPayment.d.ts' />
 ///<reference path='./boletoHolmes/boletoHolmes.d.ts' />
+///<reference path='./boletoCustomer/boletoCustomer.d.ts' />
+///<reference path='./boletoLink/boletoLink.d.ts' />
 ///<reference path='./brcodePayment/brcodePayment.d.ts' />
 ///<reference path='./darfPayment/darfPayment.d.ts' />
 ///<reference path='./deposit/deposit.d.ts' />

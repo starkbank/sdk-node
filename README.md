@@ -36,6 +36,8 @@ is as easy as sending a text message to your client!
     - [Deposits](#query-deposits): Other cash-ins (static Pix QR Codes, DynamicBrcodes, manual Pix, etc)
     - [Boletos](#create-boletos): Boleto receivables
     - [BoletoHolmes](#investigate-a-boleto): Boleto receivables investigator
+    - [BoletoCustomers](#query-boleto-customers): Payers of your boletos
+    - [BoletoLinks](#create-a-boleto-link): Page where the payer sees their boletos
     - [BrcodePayments](#pay-a-br-code): Pay Pix QR Codes
     - [BoletoPayments](#pay-a-boleto): Pay Boletos
     - [UtilityPayments](#create-utility-payments): Pay Utility bills (water, light, etc.)
@@ -1231,6 +1233,57 @@ const starkbank = require('starkbank');
 (async() => {
     let log = await starkbank.boletoHolmes.log.get('5155165527080960');
     console.log(log);
+})();
+```
+
+## Query boleto customers
+
+The payer of your boletos. A BoletoCustomer is created with the first boleto issued to a tax ID and updated with the name and address of the next boletos issued to it.
+Its id is what you need to create a BoletoLink.
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let customers = await starkbank.boletoCustomer.query({
+        taxId: '012.345.678-90',
+        limit: 10,
+    });
+
+    for await (let customer of customers) {
+        console.log(customer);
+    }
+})();
+```
+
+## Get a boleto customer
+
+To get a single boleto customer by its id, run:
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let customer = await starkbank.boletoCustomer.get('5155165527080960');
+    console.log(customer);
+})();
+```
+
+## Create a boleto link
+
+The boleto link is a page where the payer sees every boleto issued to them.
+The link never expires and cannot be revoked, so send it only to the payer.
+Creating it again for the same customer returns the same link.
+If you pass emails, the link is sent to each address on every call.
+
+```javascript
+const starkbank = require('starkbank');
+
+(async() => {
+    let link = await starkbank.boletoLink.create('5155165527080960', {
+        emails: ['tony@starkbank.com'],
+    });
+    console.log(link);
 })();
 ```
 
