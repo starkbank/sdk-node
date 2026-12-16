@@ -48,17 +48,6 @@ exports.getId = async function (resource, id, user = starkBank.user, { ...query 
     );
 };
 
-exports.getPublicKey = async function (user = starkBank.user) {
-    return rest.getPublicKey(
-        sdkVersion,
-        host,
-        apiVersion,
-        user,
-        language = starkBank.language,
-        timeout
-    );
-};
-
 exports.getContent = async function (resource, id, user = starkBank.user, query = {}, subResource){
     return rest.getContent(
         sdkVersion,
