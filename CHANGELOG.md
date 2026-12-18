@@ -13,6 +13,9 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+### Changed
+- starkcore to v0.8.0, which uses starkbank-ecdsa v2.0.0 (P-256 and P-384 support, hedged RFC 6979 nonces and low-S signatures)
+- starkbank-ecdsa to v2.0.0
 
 ## [2.45.0] - 2026-12-16
 ### Added
