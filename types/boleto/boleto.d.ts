@@ -110,7 +110,7 @@ declare module 'starkbank' {
          * @returns list of Boleto objects with updated attributes
          *
          */
-        export function create(boletos: Boleto[] | {}[], params?:{ user?: Project | Organization | null }): Promise<Boleto[]>;
+        export function create(boletos: Boleto[] | {}[], params?:{ user?: Project | Organization | ApiClient | null }): Promise<Boleto[]>;
     
         /**
          *
@@ -128,7 +128,7 @@ declare module 'starkbank' {
          * @returns Boleto object with updated attributes
          *
          */
-        export function get(id: string, params?:{ user?: Project | Organization | null }): Promise<Boleto>;
+        export function get(id: string, params?:{ user?: Project | Organization | ApiClient | null }): Promise<Boleto>;
 
         /**
          *
@@ -156,7 +156,7 @@ declare module 'starkbank' {
             status?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Boleto[]>
 
         /**
@@ -188,7 +188,7 @@ declare module 'starkbank' {
             status?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[Boleto[], string | null]>
 
         /**
@@ -207,7 +207,7 @@ declare module 'starkbank' {
          * @returns deleted Boleto object
          *
          */
-        function _delete(id: string, params?:{ user?: Project | Organization | null }): Promise<Boleto>;
+        function _delete(id: string, params?:{ user?: Project | Organization | ApiClient | null }): Promise<Boleto>;
         export { _delete as delete }
         /**
          *
@@ -231,7 +231,7 @@ declare module 'starkbank' {
         export function pdf(id: string, params?: { 
             layout?: string, 
             hiddenFields?: string[], 
-            user?: Project | Organization | null 
+            user?: Project | Organization | ApiClient | null 
         }): Promise<Buffer>;
 
         export class Log {
@@ -280,7 +280,7 @@ declare module 'starkbank' {
              * @returns Boleto Log object with updated attributes
              *
              */
-            export function get(id: string, params?: { user?: Project | Organization | null}): Promise<boleto.Log>;
+            export function get(id: string, params?: { user?: Project | Organization | ApiClient | null}): Promise<boleto.Log>;
 
             /**
              *
@@ -309,7 +309,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 boletoIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[boleto.Log[], string | null]>;
 
             /**
@@ -336,7 +336,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 boletoIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<boleto.Log[]>;
         }
     

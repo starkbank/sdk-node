@@ -49,9 +49,9 @@ declare module 'starkbank' {
 
     export namespace merchantPurchase {
 
-        function create(merchantPurchase: MerchantPurchase, params?:{ user?: Project | Organization | null}): Promise<MerchantPurchase>;
+        function create(merchantPurchase: MerchantPurchase, params?:{ user?: Project | Organization | ApiClient | null}): Promise<MerchantPurchase>;
 
-        function get(id: string, params?:{ user?: Project | Organization | null}): Promise<MerchantPurchase>;
+        function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<MerchantPurchase>;
 
         function page(params?: { 
             cursor?: string | null, 
@@ -62,7 +62,7 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             ids?: string[] | null, 
             holderId?: string | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[MerchantPurchase[], string | null]>;
 
         function query(params?: { 
@@ -73,10 +73,10 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             ids?: string[] | null, 
             holderId?: string | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<MerchantPurchase[]>;
 
-        function update(id: string, params?: {amount?: number, status?: string, user?: Project | Organization | null}): Promise<MerchantPurchase>;
+        function update(id: string, params?: {amount?: number, status?: string, user?: Project | Organization | ApiClient | null}): Promise<MerchantPurchase>;
 
         export class Log {
             readonly id : string
@@ -90,7 +90,7 @@ declare module 'starkbank' {
 
         namespace log {
 
-            function get(id: string, params?:{ user?: Project | Organization | null}): Promise<merchantPurchase.Log>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<merchantPurchase.Log>;
 
             function page(params?: { 
                 cursor?: string | null, 
@@ -98,7 +98,7 @@ declare module 'starkbank' {
                 after?: string | null, 
                 before?: string | null, 
                 types?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[merchantPurchase.Log[], string | null]>;
 
             function query(params?: { 
@@ -106,7 +106,7 @@ declare module 'starkbank' {
                 after?: string | null, 
                 before?: string | null, 
                 types?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<merchantPurchase.Log[]>;
         }
     }

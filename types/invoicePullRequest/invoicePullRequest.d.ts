@@ -68,7 +68,7 @@ declare module 'starkbank' {
          * @returns list of InvoicePullRequest objects with updated attributes
          *
          */
-        export function create(requests: InvoicePullRequest[], params?: {user?: Project | Organization | null}): Promise<InvoicePullRequest[]>;
+        export function create(requests: InvoicePullRequest[], params?: {user?: Project | Organization | ApiClient | null}): Promise<InvoicePullRequest[]>;
 
         /**
          *
@@ -86,7 +86,7 @@ declare module 'starkbank' {
          * @returns InvoicePullRequest object with updated attributes
          *
          */
-        export function get(id: string, params?: {user?: Project | Organization | null}): Promise<InvoicePullRequest>;
+        export function get(id: string, params?: {user?: Project | Organization | ApiClient | null}): Promise<InvoicePullRequest>;
 
         /**
          *
@@ -120,7 +120,7 @@ declare module 'starkbank' {
             subscriptionIds?: string[] | null,
             externalIds?: string[] | null,
             status?: string | null,
-            user?: Project | Organization | null,
+            user?: Project | Organization | ApiClient | null,
         }): Promise<InvoicePullRequest[]>;
 
         /**
@@ -158,7 +158,7 @@ declare module 'starkbank' {
             subscriptionIds?: string[] | null,
             externalIds?: string[] | null,
             status?: string | null,
-            user?: Project | Organization | null,
+            user?: Project | Organization | ApiClient | null,
         }): Promise<[InvoicePullRequest[], string | null]>;
 
         /**
@@ -177,7 +177,7 @@ declare module 'starkbank' {
          * @returns canceled InvoicePullRequest object
          *
          */
-        export function cancel(id: string, params?: {user?: Project | Organization | null}): Promise<InvoicePullRequest>;
+        export function cancel(id: string, params?: {user?: Project | Organization | ApiClient | null}): Promise<InvoicePullRequest>;
 
         export class Log {
             /**
@@ -224,7 +224,7 @@ declare module 'starkbank' {
              * @returns InvoicePullRequest Log object with updated attributes
              *
              */
-            export function get(id: string, params?: {user?: Project | Organization | null}): Promise<InvoicePullRequest.Log>;
+            export function get(id: string, params?: {user?: Project | Organization | ApiClient | null}): Promise<InvoicePullRequest.Log>;
 
             /**
              *
@@ -250,7 +250,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 requestIds?: string[] | null,
-                user?: Project | Organization | null,
+                user?: Project | Organization | ApiClient | null,
             }): Promise<InvoicePullRequest.Log[]>;
 
             /**
@@ -280,7 +280,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 requestIds?: string[] | null,
-                user?: Project | Organization | null,
+                user?: Project | Organization | ApiClient | null,
             }): Promise<[InvoicePullRequest.Log[], string | null]>;
         }
     }

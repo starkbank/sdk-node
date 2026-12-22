@@ -84,7 +84,7 @@ declare module 'starkbank' {
          * @returns list of VerifiedAccount objects with updated attributes
          *
          */
-        export function create(verifiedAccounts: VerifiedAccount[], params?: { user?: Project | Organization | null }): Promise<VerifiedAccount[]>;
+        export function create(verifiedAccounts: VerifiedAccount[], params?: { user?: Project | Organization | ApiClient | null }): Promise<VerifiedAccount[]>;
 
         /**
          *
@@ -102,7 +102,7 @@ declare module 'starkbank' {
          * @returns VerifiedAccount object with updated attributes
          *
          */
-        export function get(id: string, params?: { user?: Project | Organization | null }): Promise<VerifiedAccount>;
+        export function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<VerifiedAccount>;
 
         /**
          *
@@ -120,7 +120,7 @@ declare module 'starkbank' {
          * @returns canceled VerifiedAccount object
          *
          */
-        export function cancel(id: string, params?: { user?: Project | Organization | null }): Promise<VerifiedAccount>;
+        export function cancel(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<VerifiedAccount>;
 
         /**
          *
@@ -148,7 +148,7 @@ declare module 'starkbank' {
             status?: string | null,
             ids?: string[] | null,
             tags?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<VerifiedAccount[]>;
 
         /**
@@ -180,7 +180,7 @@ declare module 'starkbank' {
             status?: string | null,
             ids?: string[] | null,
             tags?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[VerifiedAccount[], string | null]>;
 
         export class Log {
@@ -226,7 +226,7 @@ declare module 'starkbank' {
              * @returns VerifiedAccount Log object with updated attributes
              *
              */
-            function get(id: string, params?: { user?: Project | Organization | null }): Promise<verifiedAccount.Log>;
+            function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<verifiedAccount.Log>;
 
             /**
              *
@@ -255,7 +255,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 accountIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[verifiedAccount.Log[], string | null]>;
 
             /**
@@ -282,7 +282,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 accountIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<verifiedAccount.Log[]>;
         }
     }

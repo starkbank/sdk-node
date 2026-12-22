@@ -53,7 +53,7 @@ declare module 'starkbank' {
          * @returns Event object with updated attributes
          *
          */
-        export function get(id: string, params?:{ user?: Project | Organization | null}): Promise<Event>;
+        export function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Event>;
 
         /**
          *
@@ -80,7 +80,7 @@ declare module 'starkbank' {
             after?: string | null, 
             before?: string | null, 
             isDelivered?: boolean | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[Event[], string | null]>;
 
         /**
@@ -102,7 +102,7 @@ declare module 'starkbank' {
          * @returns Event object with updated attributes
          *
          */
-        export function parse(params?: {content: string, signature: string, user?: Project | Organization}): Promise<Event>;
+        export function parse(params?: {content: string, signature: string, user?: Project | Organization | ApiClient}): Promise<Event>;
 
         /**
          *
@@ -126,7 +126,7 @@ declare module 'starkbank' {
             after?: string | null, 
             before?: string | null, 
             isDelivered?: boolean | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Event[]>;
 
         /**
@@ -146,7 +146,7 @@ declare module 'starkbank' {
          * @returns target Event with updated attributes
          *
          */
-        export function update(id: string, params?: {isDelivered: boolean, user?: Project | Organization | null}): Promise<Event>;
+        export function update(id: string, params?: {isDelivered: boolean, user?: Project | Organization | ApiClient | null}): Promise<Event>;
 
         /**
          *
@@ -164,7 +164,7 @@ declare module 'starkbank' {
          * @returns deleted Event object
          *
          */
-        function _delete(id: string, params?:{ user?: Project | Organization | null}): Promise<Event>;
+        function _delete(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Event>;
         export { _delete as delete }
 
         export class Attempt {
@@ -214,7 +214,7 @@ declare module 'starkbank' {
              * @returns Event.Attempt object with updated attributes
              *
              */
-            function get(id: string, params?:{ user?: Project | Organization | null}): Promise<event.Attempt>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<event.Attempt>;
 
             /**
              *
@@ -243,7 +243,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 eventIds?: string[] | null, 
                 webhookIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[event.Attempt[], string]>;
 
             /**
@@ -270,7 +270,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 eventIds?: string[] | null, 
                 webhookIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<event.Attempt[]>;
         }
     }

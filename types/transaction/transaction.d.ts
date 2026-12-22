@@ -73,7 +73,7 @@ declare module 'starkbank' {
          * @returns list of Transaction objects with updated attributes
          *
          */
-        function create(transactions: Transaction[], params?:{ user?: Project | Organization | null}): Promise<Transaction[]> {
+        function create(transactions: Transaction[], params?:{ user?: Project | Organization | ApiClient | null}): Promise<Transaction[]> {
             throw new Error('Function deprecated since v2.36.0');
         };
 
@@ -93,7 +93,7 @@ declare module 'starkbank' {
          * @returns Transaction object with updated attributes
          *
          */
-        function get(id: string, params?:{ user?: Project | Organization | null}): Promise<Transaction>;
+        function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Transaction>;
 
         /**
          *
@@ -124,7 +124,7 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             externalIds?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[Transaction[], string | null]>;
 
         /**
@@ -153,7 +153,7 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             externalIds?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Transaction[]>;
     }
 }

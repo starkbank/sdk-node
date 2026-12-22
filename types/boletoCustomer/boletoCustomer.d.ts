@@ -55,7 +55,7 @@ declare module 'starkbank' {
          * @returns BoletoCustomer object with updated attributes
          *
          */
-        function get(id: string, params?: { user?: Project | Organization | null }): Promise<BoletoCustomer>;
+        function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<BoletoCustomer>;
 
         /**
          *
@@ -80,7 +80,7 @@ declare module 'starkbank' {
             limit?: number | null,
             taxId?: string | null,
             tags?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[BoletoCustomer[], string | null]>;
 
         /**
@@ -103,7 +103,7 @@ declare module 'starkbank' {
             limit?: number | null,
             taxId?: string | null,
             tags?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<BoletoCustomer[]>;
     }
 }

@@ -52,7 +52,7 @@ declare module 'starkbank' {
             search?: string | null, 
             spiCodes?: string[] | null, 
             strCodes?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Institution[]>;
     }
 }

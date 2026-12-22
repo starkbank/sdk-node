@@ -146,6 +146,6 @@ declare module 'starkbank' {
          * @returns list of PaymentPreviews objects with updated attributes
          *
          */
-        function create(previews: PaymentPreview[], params?:{ user?: Project | Organization | null}): Promise<PaymentPreview[]>;
+        function create(previews: PaymentPreview[], params?:{ user?: Project | Organization | ApiClient | null}): Promise<PaymentPreview[]>;
     }
 }

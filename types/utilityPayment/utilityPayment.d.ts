@@ -74,7 +74,7 @@ declare module 'starkbank' {
          * @returns list of UtilityPayment objects with updated attributes
          *
          */
-        export function create(payments: UtilityPayment[], params?:{ user?: Project | Organization | null}): Promise<UtilityPayment[]>;
+        export function create(payments: UtilityPayment[], params?:{ user?: Project | Organization | ApiClient | null}): Promise<UtilityPayment[]>;
 
         /**
          *
@@ -89,7 +89,7 @@ declare module 'starkbank' {
          * @returns user [Project object]: Project object. Not necessary if starkbank.user was set before function call
          *
          */
-        export function get(id: string, params?:{ user?: Project | Organization | null}): Promise<UtilityPayment>;
+        export function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<UtilityPayment>;
 
         /**
          *
@@ -120,7 +120,7 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             ids?: string[] | null, 
             status?: string | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[UtilityPayment[], string | null]>;
             
         /**
@@ -140,7 +140,7 @@ declare module 'starkbank' {
          * @returns UtilityPayment pdf file
          *
          */
-        export function pdf(id: string, params?:{ user?: Project | Organization | null}): Promise<Buffer>;
+        export function pdf(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Buffer>;
         
         /**
          *
@@ -168,7 +168,7 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             ids?: string[] | null, 
             status?: string | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<UtilityPayment[]>;
         /**
          *
@@ -186,7 +186,7 @@ declare module 'starkbank' {
          * @returns deleted UtilityPayment object
          *
          */
-        function _delete(id: string, params?:{ user?: Project | Organization | null}): Promise<UtilityPayment>;
+        function _delete(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<UtilityPayment>;
         export { _delete as delete }
 
         export class Log {
@@ -234,7 +234,7 @@ declare module 'starkbank' {
              * @returns UtilityPayment Log object with updated attributes
              *
              */
-            function get(id: string, params?:{ user?: Project | Organization | null}): Promise<utilityPayment.Log>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<utilityPayment.Log>;
 
             /**
              *
@@ -263,7 +263,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 paymentIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[utilityPayment.Log[], string | null]>;
 
             /**
@@ -290,7 +290,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 paymentIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<utilityPayment.Log[]>;
         }
     }

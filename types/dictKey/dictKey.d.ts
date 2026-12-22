@@ -68,7 +68,7 @@ declare module 'starkbank' {
          * @returns DictKey object with updated attributes
          *
          */
-        function get(id: string, params?:{ user?: Project | Organization | null}): Promise<DictKey>;
+        function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<DictKey>;
 
         /**
          *
@@ -99,7 +99,7 @@ declare module 'starkbank' {
             status?: string | null, 
             type?: string | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[DictKey[], string | null]>;
 
         /**
@@ -128,7 +128,7 @@ declare module 'starkbank' {
             status?: string | null, 
             type?: string | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<DictKey[]>;
     }
 }
