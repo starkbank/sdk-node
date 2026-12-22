@@ -86,7 +86,7 @@ declare module 'starkbank' {
          * @returns list of Transfer objects with updated attributes
          *
          */
-        export function create(transfers: Transfer[], params?:{ user?: Project | Organization | null}): Promise<Transfer[]>;
+        export function create(transfers: Transfer[], params?:{ user?: Project | Organization | ApiClient | null}): Promise<Transfer[]>;
         
         /**
          *
@@ -104,7 +104,7 @@ declare module 'starkbank' {
          * @returns Transfer object with updated attributes
          *
          */
-        export function get(id: string, params?:{ user?: Project | Organization | null}): Promise<Transfer>;
+        export function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Transfer>;
 
         /**
          *
@@ -141,7 +141,7 @@ declare module 'starkbank' {
             sort?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[Transfer[], string | null]>;
 
         /**
@@ -161,7 +161,7 @@ declare module 'starkbank' {
          * @returns Transfer pdf file
          *
          */
-        export function pdf(id: string, params?:{ user?: Project | Organization | null}): Promise<Buffer>;
+        export function pdf(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Buffer>;
         
         /**
          *
@@ -195,7 +195,7 @@ declare module 'starkbank' {
             sort?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Transfer[]>;
         
         /**
@@ -214,7 +214,7 @@ declare module 'starkbank' {
          * @returns deleted Transfer object
          *
          */
-        function _delete(id: string, user?: Project | Organization): Promise<Transfer>;
+        function _delete(id: string, user?: Project | Organization | ApiClient): Promise<Transfer>;
         export { _delete as delete }
         
         export class Rule {
@@ -282,7 +282,7 @@ declare module 'starkbank' {
              * @returns Transfer Log object with updated attributes
              *
              */
-            function get(id: string, params?:{ user?: Project | Organization | null}): Promise<transfer.Log>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<transfer.Log>;
 
             /**
              *
@@ -311,7 +311,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 transferIds?: string[] | null, 
-                user?: Project | Organization | null 
+                user?: Project | Organization | ApiClient | null 
             }): Promise<[transfer.Log[], string | null]>;
 
             /**
@@ -338,7 +338,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 transferIds?: string[] | null, 
-                user?: Project | Organization | null 
+                user?: Project | Organization | ApiClient | null 
             }): Promise<transfer.Log[]>;
         }
     }

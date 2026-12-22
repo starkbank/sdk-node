@@ -21,7 +21,7 @@ declare module 'starkbank' {
 
     export namespace merchantInstallment {
 
-        function get(id: string, params?: { user?: Project | Organization | null }): Promise<MerchantInstallment>;
+        function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<MerchantInstallment>;
 
         function query(params?: {
             limit?: number | null,
@@ -29,7 +29,7 @@ declare module 'starkbank' {
             before?: string | null,
             status?: string | null,
             tags?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<MerchantInstallment[]>;
 
         function page(params?: {
@@ -42,7 +42,7 @@ declare module 'starkbank' {
             purchaseId?: string | null,
             network?: string | null,
             fundingType?: string | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[MerchantInstallment[], string | null]>;
 
         export class Log {
@@ -57,7 +57,7 @@ declare module 'starkbank' {
 
         namespace log {
                 
-            function get(id: string, params?: { user?: Project | Organization | null }): Promise<merchantInstallment.Log>;
+            function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<merchantInstallment.Log>;
 
             function page(params?: {
                 cursor?: string | null,
@@ -65,7 +65,7 @@ declare module 'starkbank' {
                 after?: string | null,
                 before?: string | null,
                 types?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[merchantInstallment.Log[], string | null]>;
 
             function query(params?: {
@@ -73,7 +73,7 @@ declare module 'starkbank' {
                 after?: string | null,
                 before?: string | null,
                 types?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<merchantInstallment.Log[]>;
         }
     }

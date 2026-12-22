@@ -20,3 +20,22 @@ describe('TestGetUser', function(){
         assert(getUser.privateKey == exampleProject.privateKey);
     });
 });
+
+describe('TestSetUserApiClient', function(){
+    afterEach(() => {
+        starkbank.setUser(exampleProject);
+    });
+
+    it('test_success', async () => {
+        const [privateKey] = starkbank.key.create();
+        const apiClient = new starkbank.ApiClient(
+            {
+                environment: 'sandbox',
+                id: '5656565656565656',
+                privateKey: privateKey
+            }
+        );
+        starkbank.setUser(apiClient);
+        assert(starkbank.getUser().id == apiClient.id);
+    });
+});

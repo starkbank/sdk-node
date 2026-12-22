@@ -88,6 +88,7 @@ exports.splitReceiver = require('./sdk/splitReceiver');
 exports.key = require('./sdk/key.js');
 exports.error = require('./sdk/error.js');
 exports.organization = require('./sdk/user/organization.js')
+exports.apiClient = require('./sdk/user/apiClient.js')
 exports.request = require('./sdk/request/request.js')
 
 
@@ -105,6 +106,7 @@ exports.MerchantCategory = exports.merchantCategory.MerchantCategory;
 exports.MerchantCountry = exports.merchantCountry.MerchantCountry;
 exports.Project = require('./sdk/user').Project;
 exports.Organization = require('./sdk/user').Organization;
+exports.ApiClient = require('./sdk/user').ApiClient;
 exports.Transaction = exports.transaction.Transaction;
 exports.Balance = exports.balance.Balance;
 exports.CorporateBalance = exports.corporateBalance.CorporateBalance

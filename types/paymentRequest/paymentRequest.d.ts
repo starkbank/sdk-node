@@ -73,7 +73,7 @@ declare module 'starkbank' {
          * Return:
          * @return list of PaymentRequest objects with updated attributes
          */
-        function create(paymentRequests: PaymentRequest[], params?:{ user?: Project | Organization | null}): Promise<PaymentRequest[]>;
+        function create(paymentRequests: PaymentRequest[], params?:{ user?: Project | Organization | ApiClient | null}): Promise<PaymentRequest[]>;
 
         /**
          *
@@ -112,7 +112,7 @@ declare module 'starkbank' {
             type?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[PaymentRequest[], string | null]>;
 
         /**
@@ -149,7 +149,7 @@ declare module 'starkbank' {
             type?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null 
+            user?: Project | Organization | ApiClient | null 
         }): Promise<PaymentRequest[]>;
     }
 }

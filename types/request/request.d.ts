@@ -21,7 +21,7 @@ declare module 'starkbank' {
          * @returns a list of StarkBank objects with updated attributes
          *
          */
-        export function post(path: String, body:{[key: string]: any}, query?: {}, user?: Project | Organization | null): Promise<{status: number, content: any, headers: {}}>;
+        export function post(path: String, body:{[key: string]: any}, query?: {}, user?: Project | Organization | ApiClient | null): Promise<{status: number, content: any, headers: {}}>;
 
         /**
          *
@@ -52,7 +52,7 @@ declare module 'starkbank' {
                 ids?: string[] | null, 
                 [key: string]: any;
             }, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         ): Promise<{status: number, content: any, headers: {}}>
 
         /**
@@ -72,7 +72,7 @@ declare module 'starkbank' {
          * @returns a list of StarkBank objects with updated attributes
          *
          */
-        export function patch(path: string, body:{[key: string]: any}, user?: Project | Organization | null): Promise<{status: number, content: any, headers: {}}>;
+        export function patch(path: string, body:{[key: string]: any}, user?: Project | Organization | ApiClient | null): Promise<{status: number, content: any, headers: {}}>;
 
         /**
          *
@@ -91,7 +91,7 @@ declare module 'starkbank' {
          * @returns a list of StarkBank objects with updated attributes
          *
          */
-        export function put(path: string, body:{[key: string]: any}, user?: Project | Organization | null): Promise<{status: number, content: any, headers: {}}>;
+        export function put(path: string, body:{[key: string]: any}, user?: Project | Organization | ApiClient | null): Promise<{status: number, content: any, headers: {}}>;
 
         /**
          *
@@ -110,7 +110,7 @@ declare module 'starkbank' {
          * @returns a list of StarkBank objects with updated attributes
          *
          */
-        function _delete(path: string, body?:{[key: string]: any}, user?: Project | Organization | null): Promise<{status: number, content: any, headers: {}}>;
+        function _delete(path: string, body?:{[key: string]: any}, user?: Project | Organization | ApiClient | null): Promise<{status: number, content: any, headers: {}}>;
         export { _delete as delete }
     }
 }
