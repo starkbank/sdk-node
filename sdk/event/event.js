@@ -158,7 +158,7 @@ exports.update = async function (id, {isDelivered, user} = {}) {
     return rest.patchId(resource, id, payload, user);
 };
 
-exports.parse = async function ({content, signature, user} = {}) {
+exports.parse = async function (params, signature, user) {
     /**
      *
      * Create single notification Event from a content string
@@ -167,8 +167,12 @@ exports.parse = async function ({content, signature, user} = {}) {
      * If the provided digital signature does not check out with the StarkBank public key, a
      * starkbank.exception.InvalidSignatureException will be raised.
      *
+     * The canonical call is parse({content, signature, user}). The positional
+     * form parse(content, signature, user) is also accepted, as is a Buffer
+     * content (e.g. the raw body from express.raw()) in either form.
+     *
      * Parameters (required):
-     * @param content [string]: response content from request received at user endpoint (not parsed)
+     * @param content [string or Buffer]: response content from request received at user endpoint (not parsed)
      * @param signature [string]: base-64 digital signature received at response header 'Digital-Signature'
      *
      * Parameters (optional):
@@ -179,7 +183,29 @@ exports.parse = async function ({content, signature, user} = {}) {
      *
      */
 
-    let event = Object.assign(new Event(), JSON.parse(content)['event']);
+    let content;
+    if (typeof params === 'string' || Buffer.isBuffer(params)) {
+        content = params;
+        // Tolerate the corporatePurchase.parse style third argument, {user}.
+        if (user && typeof user === 'object' && 'user' in user && !('environment' in user)) {
+            user = user.user;
+        }
+    } else if (params && typeof params === 'object') {
+        content = params.content;
+        signature = params.signature;
+        user = params.user;
+    }
+
+    if (Buffer.isBuffer(content)) {
+        content = content.toString('utf8');
+    }
+    if (typeof content !== 'string' || content.length === 0) {
+        throw new error.InputError('invalidContent', 'Event.parse requires the raw webhook content as a string or Buffer');
+    }
+    if (typeof signature !== 'string' || signature.length === 0) {
+        throw new error.InputError('invalidSignature', "Event.parse requires the 'Digital-Signature' header value as a string");
+    }
+
     try {
         await verify(content, signature, user);
     } catch (e) {
@@ -189,5 +215,15 @@ exports.parse = async function ({content, signature, user} = {}) {
         }
         throw e;
     }
-    return event;
+
+    let parsed;
+    try {
+        parsed = JSON.parse(content);
+    } catch (e) {
+        throw new error.InputError('invalidContent', 'Event.parse content is not valid JSON');
+    }
+    if (!parsed || typeof parsed !== 'object' || !parsed['event'] || typeof parsed['event'] !== 'object') {
+        throw new error.InputError('invalidContent', "Event.parse content does not contain an 'event' object");
+    }
+    return Object.assign(new Event(), parsed['event']);
 };

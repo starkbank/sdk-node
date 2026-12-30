@@ -92,7 +92,7 @@ declare module 'starkbank' {
          * starkbank.exception.InvalidSignatureException will be raised.
          *
          * Parameters (required):
-         * @param content [string]: response content from request received at user endpoint (not parsed)
+         * @param content [string or Buffer]: response content from request received at user endpoint (not parsed)
          * @param signature [string]: base-64 digital signature received at response header 'Digital-Signature'
          *
          * Parameters (optional):
@@ -102,7 +102,8 @@ declare module 'starkbank' {
          * @returns Event object with updated attributes
          *
          */
-        export function parse(params?: {content: string, signature: string, user?: Project | Organization}): Promise<Event>;
+        export function parse(params: {content: string | Buffer, signature: string, user?: Project | Organization}): Promise<Event>;
+        export function parse(content: string | Buffer, signature: string, user?: Project | Organization): Promise<Event>;
 
         /**
          *

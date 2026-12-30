@@ -13,6 +13,8 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 
 
 ## [Unreleased]
+### Fixed
+- Event.parse now also accepts the positional form `parse(content, signature, user)` and a Buffer content (e.g. the raw body from express.raw()) in either form, instead of failing with a JSON SyntaxError on `undefined`; missing/invalid content or signature now raises starkbank.error.InputError. The canonical `parse({content, signature, user})` form is unchanged
 ### Added
 - FixedInvestment resource with create, get, query, page, patch and position methods, FixedInvestment.Log sub-resource and FixedInvestment.Position
 - CostCenter resource with create, get, query, page, update and delete methods, and costCenter.User, costCenter.Rule, costCenter.Eligible and costCenter.Policy sub-resources
