@@ -110,6 +110,61 @@ describe('TestEventParse', function(){
                 throw e;
         }
     });
+
+    it('test_parse_positional_and_buffer_content', async () => {
+        let content = '{"event": {"subscription": "transfer", "id": "6234355449987072", "created": "2020-04-03T13:20:40.784479+00:00"}}';
+        let signature = 'valid-signature';
+        let verify = starkcore.parse.verify;
+        let verified = [];
+        starkcore.parse.verify = async (verifiedContent, verifiedSignature) => {
+            verified.push([verifiedContent, verifiedSignature]);
+        };
+        try {
+            let positional = await starkbank.event.parse(content, signature);
+            assert(positional.id === '6234355449987072');
+
+            let positionalBuffer = await starkbank.event.parse(Buffer.from(content), signature);
+            assert(positionalBuffer.id === '6234355449987072');
+
+            let objectBuffer = await starkbank.event.parse({
+                content: Buffer.from(content),
+                signature: signature
+            });
+            assert(objectBuffer.id === '6234355449987072');
+        } finally {
+            starkcore.parse.verify = verify;
+        }
+        assert.deepStrictEqual(verified, [
+            [content, signature],
+            [content, signature],
+            [content, signature]
+        ]);
+    });
+
+    it('test_parse_missing_or_invalid_input_raises_input_error', async () => {
+        await assert.rejects(
+            starkbank.event.parse('{"event": {"id": "1"}}'),
+            (e) => e instanceof starkbank.error.InputError
+        );
+        await assert.rejects(
+            starkbank.event.parse({content: '{"event": {"id": "1"}}'}),
+            (e) => e instanceof starkbank.error.InputError
+        );
+        let verify = starkcore.parse.verify;
+        starkcore.parse.verify = async () => {};
+        try {
+            await assert.rejects(
+                starkbank.event.parse('not json', 'signature'),
+                (e) => e instanceof starkbank.error.InputError
+            );
+            await assert.rejects(
+                starkbank.event.parse(Buffer.from('{"noEvent": {}}'), 'signature'),
+                (e) => e instanceof starkbank.error.InputError
+            );
+        } finally {
+            starkcore.parse.verify = verify;
+        }
+    });
 });
 
 describe('TestEventGetPage', function () {

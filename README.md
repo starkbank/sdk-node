@@ -3040,7 +3040,9 @@ const starkbank = require('starkbank');
 
 Its easy to process events that arrived in your webhook. Remember to pass the
 signature header so the SDK can make sure its really StarkBank that sent you
-the event.
+the event. `event.parse({content, signature, user})` is the canonical form;
+`event.parse(content, signature, user)` is also accepted, and `content` may
+be the raw `Buffer` body from `express.raw()` instead of a string.
 
 ```javascript
 const starkbank = require('starkbank');
