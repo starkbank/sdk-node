@@ -76,7 +76,7 @@ declare module 'starkbank' {
             rules: Rule[] | object[],
             selfApproval: boolean,
             policy?: Policy | object | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<CostCenter>;
 
         /**
@@ -98,7 +98,7 @@ declare module 'starkbank' {
          */
         export function get(id: string, params?: {
             expand?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<CostCenter>;
 
         /**
@@ -122,7 +122,7 @@ declare module 'starkbank' {
             limit?: number | null,
             ids?: string[] | null,
             search?: string | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<CostCenter[]>;
 
         /**
@@ -149,7 +149,7 @@ declare module 'starkbank' {
             limit?: number | null,
             ids?: string[] | null,
             search?: string | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[CostCenter[], string | null]>;
 
         /**
@@ -181,7 +181,7 @@ declare module 'starkbank' {
             rules?: Rule[] | object[] | null,
             selfApproval?: boolean | null,
             policy?: Policy | object | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<CostCenter>;
 
         /**
@@ -201,7 +201,7 @@ declare module 'starkbank' {
          * @returns deleted CostCenter object
          *
          */
-        function _delete(id: string, params?: { user?: Project | Organization | null }): Promise<CostCenter>;
+        function _delete(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<CostCenter>;
         export { _delete as delete }
 
         export class User {

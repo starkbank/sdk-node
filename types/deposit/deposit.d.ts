@@ -65,7 +65,7 @@ declare module 'starkbank' {
          * @returns Deposit object with updated attributes
          *
          */
-        function get(id: string, params?:{ user?: Project | Organization | null}): Promise<Deposit>;
+        function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Deposit>;
 
         /**
          *
@@ -98,7 +98,7 @@ declare module 'starkbank' {
             sort?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[Deposit[], string | null]>;
 
         /**
@@ -129,12 +129,12 @@ declare module 'starkbank' {
             sort?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Deposit[]>;
 
         function update(id: string, params?: {
             amount?: number  | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Deposit>;
 
         export class Log {
@@ -182,7 +182,7 @@ declare module 'starkbank' {
              * @returns Deposit Log object with updated attributes
              *
              */
-            function get(id: string, params?:{ user?: Project | Organization | null}): Promise<deposit.Log>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<deposit.Log>;
 
             /**
              *
@@ -211,7 +211,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 depositIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[deposit.Log[], string | null]>;
 
             /**
@@ -238,7 +238,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 depositIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<deposit.Log[]>;
         }
     }

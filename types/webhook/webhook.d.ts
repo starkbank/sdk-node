@@ -45,7 +45,7 @@ declare module 'starkbank' {
          * @returns Webhook object with updated attributes
          *
          */
-        export function create(params?: {url: string, subscriptions: string[], user?: Project | Organization}): Promise<Webhook>;
+        export function create(params?: {url: string, subscriptions: string[], user?: Project | Organization | ApiClient}): Promise<Webhook>;
 
         /**
          *
@@ -63,7 +63,7 @@ declare module 'starkbank' {
          * @returns Webhook object with updated attributes
          *
          */
-        export function get(id: string, params?:{ user?: Project | Organization | null}): Promise<Webhook>;
+        export function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Webhook>;
 
         /**
          *
@@ -82,7 +82,7 @@ declare module 'starkbank' {
         export function page(params?: { 
             cursor?: string | null, 
             limit?: number | null, 
-            user?: Project | Organization | null 
+            user?: Project | Organization | ApiClient | null 
         }): Promise<[Webhook[], string | null]>;
 
         /**
@@ -103,7 +103,7 @@ declare module 'starkbank' {
          */
         export function query(params?: {
             limit?: number | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Webhook[]>;
 
         /**
@@ -122,7 +122,7 @@ declare module 'starkbank' {
          * @returns deleted Webhook object
          *
          */
-        function _delete(id: string, params?:{ user?: Project | Organization | null}): Promise<Webhook>;
+        function _delete(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Webhook>;
         export { _delete as delete }
     }
 }

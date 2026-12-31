@@ -83,7 +83,7 @@ declare module 'starkbank' {
          * @returns list of DarfPayment objects with updated attributes
          *
          */
-        export function create(payments: DarfPayment[], params?:{ user?: Project | Organization | null}): Promise<DarfPayment[]>;
+        export function create(payments: DarfPayment[], params?:{ user?: Project | Organization | ApiClient | null}): Promise<DarfPayment[]>;
 
         /**
          *
@@ -98,7 +98,7 @@ declare module 'starkbank' {
          * @param user [Organization/Project object, default null]: Organization or Project object. Not necessary if starkbank.user was set before function call
          *
          */
-        export function get(id: string, params?:{ user?: Project | Organization | null}): Promise<DarfPayment>;
+        export function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<DarfPayment>;
 
         /**
          *
@@ -129,7 +129,7 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             ids?: string[] | null, 
             status?: string | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[DarfPayment[], string | null]>;
 
         /**
@@ -149,7 +149,7 @@ declare module 'starkbank' {
          * @returns DarfPayment pdf file
          *
          */
-        export function pdf(id: string | null, params?:{ user?: Project | Organization | null}): Promise<Buffer>;
+        export function pdf(id: string | null, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Buffer>;
 
         /**
          *
@@ -177,7 +177,7 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             ids?: string[] | null, 
             status?: string | null, 
-            user?: Project | Organization | null 
+            user?: Project | Organization | ApiClient | null 
         }): Promise<DarfPayment[]>;
 
         /**
@@ -196,7 +196,7 @@ declare module 'starkbank' {
          * @returns deleted DarfPayment object
          *
          */
-        function _delete(id: string, params?:{ user?: Project | Organization | null}): Promise<DarfPayment>;
+        function _delete(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<DarfPayment>;
         export { _delete as delete }
 
         export class Log {
@@ -245,7 +245,7 @@ declare module 'starkbank' {
              * @returns DarfPayment Log object with updated attributes
              *
              */
-            function get(id: string, params?:{ user?: Project | Organization | null}): Promise<darfPayment.Log>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<darfPayment.Log>;
 
             /**
              *
@@ -274,7 +274,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 paymentIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[darfPayment.Log[], string | null]>;
 
             /**
@@ -301,7 +301,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 paymentIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<darfPayment.Log[]>;
         }
     }

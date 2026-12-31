@@ -106,7 +106,7 @@ declare module 'starkbank' {
          * @returns list of Invoice objects with updated attributes
          *
          */
-        function create(Invoices: Invoice[], params?:{ user?: Project | Organization | null}): Promise<Invoice[]>;
+        function create(Invoices: Invoice[], params?:{ user?: Project | Organization | ApiClient | null}): Promise<Invoice[]>;
 
         /**
          *
@@ -124,7 +124,7 @@ declare module 'starkbank' {
          * @returns Invoice object with updated attributes
          *
          */
-        function get(id: string, params?:{ user?: Project | Organization | null}): Promise<Invoice>;
+        function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Invoice>;
 
         /**
          *
@@ -155,7 +155,7 @@ declare module 'starkbank' {
             status?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[Invoice[], string | null]>;
 
         /**
@@ -174,7 +174,7 @@ declare module 'starkbank' {
          * @returns Invoice.Payment sub-resource
          *
          */
-        function payment(id: string, params?:{ user?: Project | Organization | null}): any;
+        function payment(id: string, params?:{ user?: Project | Organization | ApiClient | null}): any;
 
         /**
          *
@@ -192,7 +192,7 @@ declare module 'starkbank' {
          * @returns Invoice pdf file
          *
          */
-        function pdf(id: string, params?:{ user?: Project | Organization | null}): Promise<Buffer>;
+        function pdf(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Buffer>;
 
         /**
          *
@@ -211,7 +211,7 @@ declare module 'starkbank' {
          * @returns Invoice QR Code png blob
          *
          */
-        function qrcode(id: string, params?: {size?: number, user?: Project | Organization}): any;
+        function qrcode(id: string, params?: {size?: number, user?: Project | Organization | ApiClient}): any;
 
         /**
          *
@@ -239,7 +239,7 @@ declare module 'starkbank' {
             status?: string | null, 
             tags?: string[] | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Invoice[]>;
 
         /**
@@ -263,7 +263,7 @@ declare module 'starkbank' {
          *
          */
         function update(id: string, params?: {
-            amount?: number, status?: string, due?: string, expiration?: number, user?: Project | Organization | null
+            amount?: number, status?: string, due?: string, expiration?: number, user?: Project | Organization | ApiClient | null
         }): Promise<Invoice>;
 
         export class Rule {
@@ -331,7 +331,7 @@ declare module 'starkbank' {
              * @returns Invoice Log object with updated attributes
              *
              */
-            function get(id: string, params?:{ user?: Project | Organization | null}): Promise<invoice.Log>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<invoice.Log>;
 
             /**
              *
@@ -360,7 +360,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 invoiceIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[invoice.Log[], string | null]>;
 
             /**
@@ -379,7 +379,7 @@ declare module 'starkbank' {
              * @returns Invoice.Log pdf file
              *
              */
-            function pdf(id: string, params?:{ user?: Project | Organization | null}): Promise<Buffer>;
+            function pdf(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Buffer>;
 
             /**
              *
@@ -405,7 +405,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 invoiceIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<invoice.Log[]>;
         }
     }

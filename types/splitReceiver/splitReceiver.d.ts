@@ -67,7 +67,7 @@ declare module 'starkbank' {
          * @returns list of SplitReceiver objects with updated attributes
          * 
          */
-        function create(receivers: SplitReceiver[], params?: { user?: Project | Organization | null }): Promise<SplitReceiver[]>;
+        function create(receivers: SplitReceiver[], params?: { user?: Project | Organization | ApiClient | null }): Promise<SplitReceiver[]>;
 
         /**
          *
@@ -85,7 +85,7 @@ declare module 'starkbank' {
          * @returns SplitReceiver object with updated attributes
          * 
          */
-        function get(id: string, params?: { user?: Project | Organization | null }): Promise<SplitReceiver>;
+        function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<SplitReceiver>;
 
         /**
          * 
@@ -113,7 +113,7 @@ declare module 'starkbank' {
             tags?: string[] | null,
             ids?: string[] | null,
             status?: string | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<SplitReceiver[]>;
 
         /**
@@ -145,7 +145,7 @@ declare module 'starkbank' {
             tags?: string[] | null,
             ids?: string[] | null,
             status?: string | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[SplitReceiver[], string | null]>;
 
         export class Log {
@@ -191,7 +191,7 @@ declare module 'starkbank' {
              * @returns SplitReceiver Log object with updated attributes
              * 
              */
-            function get(id: string, params?: { user?: Project | Organization | null }): Promise<SplitReceiver.Log>;
+            function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<SplitReceiver.Log>;
 
             /**
              * 
@@ -217,7 +217,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 receiverIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<SplitReceiver.Log[]>;
 
             /**
@@ -247,7 +247,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 receiverIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[SplitReceiver.Log[], string | null]>;
         }
     }

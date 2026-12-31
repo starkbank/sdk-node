@@ -76,7 +76,7 @@ declare module 'starkbank' {
          * @returns list of BrcodePayment objects with updated attributes
          *
          */
-        function create(payments: BrcodePayment[] | {}[], params?:{ user?: Project | Organization | null}): Promise<BrcodePayment[]>;
+        function create(payments: BrcodePayment[] | {}[], params?:{ user?: Project | Organization | ApiClient | null}): Promise<BrcodePayment[]>;
 
         /**
          *
@@ -94,7 +94,7 @@ declare module 'starkbank' {
          * @returns BrcodePayment object with updated attributes
          *
          */
-        function get(id: string, params?:{ user?: Project | Organization | null}): Promise<BrcodePayment>;
+        function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<BrcodePayment>;
 
         /**
          *
@@ -125,7 +125,7 @@ declare module 'starkbank' {
             status?: string | null,
             tags?: string[] | null,
             ids?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[BrcodePayment[], string | null]>;
         
         /**
@@ -144,7 +144,7 @@ declare module 'starkbank' {
          * @returns BrcodePayment pdf file
          *
          */
-        function pdf(id: string, params?:{ user?: Project | Organization | null}): Promise<Buffer>;
+        function pdf(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Buffer>;
 
         /**
          *
@@ -171,7 +171,7 @@ declare module 'starkbank' {
             status?: string | null
             tags?: string[] | null
             ids?: string[] | null
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<BrcodePayment[]>
 
         /**
@@ -191,7 +191,7 @@ declare module 'starkbank' {
          * @returns target BrcodePayment with updated attributes
          *
          */
-        function update(id: string, params?: {status: string, user?: Project | Organization | null}): Promise<BrcodePayment>;
+        function update(id: string, params?: {status: string, user?: Project | Organization | ApiClient | null}): Promise<BrcodePayment>;
 
         export class Rule {
             /**
@@ -259,7 +259,7 @@ declare module 'starkbank' {
              * @returns BrcodePayment Log object with updated attributes
              *
              */
-            function get(id: string, params?:{ user?: Project | Organization | null}): Promise<brcodePayment.Log>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<brcodePayment.Log>;
 
             /**
              *
@@ -288,7 +288,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 paymentIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[brcodePayment.Log[], string | null]>;
 
             /**
@@ -315,7 +315,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 paymentIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<brcodePayment.Log[]>;
         }
     }

@@ -41,7 +41,7 @@ declare module 'starkbank' {
          */
         function query(params?: {
             limit?: number | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<PublicKey[]>;
 
         /**
@@ -64,7 +64,7 @@ declare module 'starkbank' {
         function page(params?: {
             cursor?: string | null,
             limit?: number | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[PublicKey[], string | null]>;
     }
 }

@@ -90,6 +90,6 @@ declare module 'starkbank' {
          * @returns list of VerifiedTransfer objects with updated attributes
          *
          */
-        export function create(verifiedTransfers: VerifiedTransfer[], params?: { user?: Project | Organization | null }): Promise<VerifiedTransfer[]>;
+        export function create(verifiedTransfers: VerifiedTransfer[], params?: { user?: Project | Organization | ApiClient | null }): Promise<VerifiedTransfer[]>;
     }
 }

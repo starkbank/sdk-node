@@ -16,6 +16,7 @@ Given a version number MAJOR.MINOR.PATCH, increment:
 ### Added
 - FixedInvestment resource with create, get, query, page, patch and position methods, FixedInvestment.Log sub-resource and FixedInvestment.Position
 - CostCenter resource with create, get, query, page, update and delete methods, and costCenter.User, costCenter.Rule, costCenter.Eligible and costCenter.Policy sub-resources
+- ApiClient user
 
 ## [2.46.0] - 2026-12-18
 ### Changed

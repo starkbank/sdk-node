@@ -62,7 +62,7 @@ declare module 'starkbank' {
          * @returns Split object with updated attributes
          *
          */
-        export function get(id: string, params?: { user?: Project | Organization | null }): Promise<Split>
+        export function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<Split>
 
         /**
          * 
@@ -92,7 +92,7 @@ declare module 'starkbank' {
             ids?: string[],
             receiverIds?: string[],
             status?: string,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Split[]>;
 
         /**
@@ -126,7 +126,7 @@ declare module 'starkbank' {
             ids?: string[],
             receiverIds?: string[],
             status?: string,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[Split[], string | null]>;
 
         export class Log {
@@ -172,7 +172,7 @@ declare module 'starkbank' {
              * @returns Split Log object with updated attributes
              *
              */
-            export function get(id: string, params?: { user?: Project | Organization | null }): Promise<Split.Log>
+            export function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<Split.Log>
 
             /**
              *
@@ -198,7 +198,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 splitIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<Split.Log[]>;
 
             /**
@@ -227,7 +227,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 splitIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[Split.Log[], string | null]>;
         }
     }

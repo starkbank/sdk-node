@@ -59,7 +59,7 @@ declare module 'starkbank' {
          * @returns list of BoletoHolmes objects with updated attributes
          *
          */
-        function create(holmes: BoletoHolmes[] | {}[], params?:{ user?: Project | Organization | null }): Promise<BoletoHolmes[]>;
+        function create(holmes: BoletoHolmes[] | {}[], params?:{ user?: Project | Organization | ApiClient | null }): Promise<BoletoHolmes[]>;
 
         /**
          *
@@ -77,7 +77,7 @@ declare module 'starkbank' {
          * @returns BoletoHolmes object with updated attributes
          *
          */
-        function get(id: string, params?:{ user?: Project | Organization | null }): Promise<BoletoHolmes>;
+        function get(id: string, params?:{ user?: Project | Organization | ApiClient | null }): Promise<BoletoHolmes>;
 
         /**
          *
@@ -110,7 +110,7 @@ declare module 'starkbank' {
             ids?: string[] | null, 
             status?: string | null, 
             boletoId?: string | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[BoletoHolmes[], string | null]>;
 
         /**
@@ -141,7 +141,7 @@ declare module 'starkbank' {
             ids?: string[] | null, 
             status?: string | null, 
             boletoId?: string | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<BoletoHolmes[]>;
 
         export class Log {
@@ -189,7 +189,7 @@ declare module 'starkbank' {
              * @returns boletoholmes.Log object with updated attributes
              *
              */
-            function get(id: string, params?:{ user?: Project | Organization | null }): Promise<boletoHolmes.Log>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null }): Promise<boletoHolmes.Log>;
 
             /**
              *
@@ -217,7 +217,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 holmesIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[boletoHolmes.Log[], string | null]>;
 
             /**
@@ -244,7 +244,7 @@ declare module 'starkbank' {
                 before?: string | null, 
                 types?: string[] | null, 
                 holmesIds?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<boletoHolmes.Log[]>;
         }
     }

@@ -66,7 +66,7 @@ declare module 'starkbank' {
          * @returns list of DynamicBrcode objects with updated attributes
          *
          */
-        export function create(dynamicBrcodes: DynamicBrcode[] | {}[], params?:{ user?: Project | Organization | null }): Promise<DynamicBrcode[]>;
+        export function create(dynamicBrcodes: DynamicBrcode[] | {}[], params?:{ user?: Project | Organization | ApiClient | null }): Promise<DynamicBrcode[]>;
     
         /**
          *
@@ -84,7 +84,7 @@ declare module 'starkbank' {
          * @returns DynamicBrcode object with updated attributes
          *
          */
-        export function get(uuid: string, params?:{ user?: Project | Organization | null }): Promise<DynamicBrcode>;
+        export function get(uuid: string, params?:{ user?: Project | Organization | ApiClient | null }): Promise<DynamicBrcode>;
 
         /**
          *
@@ -110,7 +110,7 @@ declare module 'starkbank' {
             before?: string | null, 
             tags?: string[] | null, 
             uuids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<DynamicBrcode[]>
 
         /**
@@ -140,7 +140,7 @@ declare module 'starkbank' {
             before?: string | null, 
             tags?: string[] | null, 
             uuids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[DynamicBrcode[], string | null]>
     }
 }

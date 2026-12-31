@@ -42,7 +42,7 @@ declare module 'starkbank' {
          */
         function create(customerId: string, params?: {
             emails?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<BoletoLink>;
     }
 }

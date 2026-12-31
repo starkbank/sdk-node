@@ -25,6 +25,7 @@
 ///<reference path='./transfer/transfer.d.ts' />
 ///<reference path='./user/project.d.ts' />
 ///<reference path='./user/organization.d.ts' />
+///<reference path='./user/apiClient.d.ts' />
 ///<reference path='./utilityPayment/utilityPayment.d.ts' />
 ///<reference path='./webhook/webhook.d.ts' />
 ///<reference path='./workspace/workspace.d.ts' />
@@ -41,11 +42,11 @@
 
 declare module 'starkbank' {
     
-    export var user: Project | Organization | null
+    export var user: Project | Organization | ApiClient | null
 
-    export function setUser(user: Project | Organization): void;
+    export function setUser(user: Project | Organization | ApiClient): void;
 
-    export function getUser(): Project | Organization;
+    export function getUser(): Project | Organization | ApiClient;
 
     export function setLanguage(language: 'pt-BR' | 'en-US'): void;
 

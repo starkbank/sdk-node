@@ -71,7 +71,7 @@ declare module 'starkbank' {
          * @returns SplitProfile object with updated attributes
          * 
          */
-        export function get(id: string, params?: { user?: Project | Organization | null }): Promise<SplitProfile>;
+        export function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<SplitProfile>;
 
         /**
          *
@@ -99,7 +99,7 @@ declare module 'starkbank' {
             status?: string[] | null,
             tags?: string[] | null,
             ids?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<SplitProfile[]>;
 
         /**
@@ -131,7 +131,7 @@ declare module 'starkbank' {
             status?: string[] | null,
             tags?: string[] | null,
             ids?: string[] | null,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[SplitProfile[], string | null]>;
 
         export class Log {
@@ -177,7 +177,7 @@ declare module 'starkbank' {
              * @returns SplitProfile Log object with updated attributes
              * 
              */
-            export function get(id: string, params?: { user?: Project | Organization | null }): Promise<SplitProfile.Log>;
+            export function get(id: string, params?: { user?: Project | Organization | ApiClient | null }): Promise<SplitProfile.Log>;
 
             /**
              *
@@ -203,7 +203,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 profileIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<SplitProfile.Log[]>;
 
             /**
@@ -233,7 +233,7 @@ declare module 'starkbank' {
                 before?: string | null,
                 types?: string[] | null,
                 profileIds?: string[] | null,
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[SplitProfile.Log[], string | null]>;
         }
     }

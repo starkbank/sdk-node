@@ -41,6 +41,6 @@ declare module 'starkbank' {
          * @returns Balance object with updated attributes
          *
          */
-        export function get(params?: { user?: Project | Organization | null}): Promise<Balance>;
+        export function get(params?: { user?: Project | Organization | ApiClient | null}): Promise<Balance>;
     }
 }

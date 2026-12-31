@@ -23,7 +23,7 @@ declare module 'starkbank' {
 
         function create(
             MerchantSession: MerchantSession,
-            params?: { user: Project | Organization | null }
+            params?: { user: Project | Organization | ApiClient | null }
         ): Promise<MerchantSession>;
 
         /**
@@ -32,12 +32,12 @@ declare module 'starkbank' {
         function purchase(
             uuid: string,
             Purchase: MerchantSession.Purchase,
-            params?: { user: Project | Organization | null }
+            params?: { user: Project | Organization | ApiClient | null }
         ): any {
             throw new Error('Function deprecated since v2.43.0');
         };
 
-        function get(id: string, params?:{ user?: Project | Organization | null}): Promise<MerchantSession>;
+        function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<MerchantSession>;
 
         function page(params?: { 
             cursor?: string | null, 
@@ -48,7 +48,7 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             ids?: string[] | null, 
             holderId?: string | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[MerchantSession[], string | null]>;
 
         function query(params?: { 
@@ -59,7 +59,7 @@ declare module 'starkbank' {
             tags?: string[] | null, 
             ids?: string[] | null, 
             holderId?: string | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<MerchantSession[]>;
 
         export class Purchase {
@@ -102,7 +102,7 @@ declare module 'starkbank' {
 
         namespace log {
 
-            function get(id: string, params?:{ user?: Project | Organization | null}): Promise<merchantSession.Log>;
+            function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<merchantSession.Log>;
 
             function page(params?: { 
                 cursor?: string | null, 
@@ -110,7 +110,7 @@ declare module 'starkbank' {
                 after?: string | null, 
                 before?: string | null, 
                 types?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<[merchantSession.Log[], string | null]>;
 
             function query(params?: { 
@@ -118,7 +118,7 @@ declare module 'starkbank' {
                 after?: string | null, 
                 before?: string | null, 
                 types?: string[] | null, 
-                user?: Project | Organization | null
+                user?: Project | Organization | ApiClient | null
             }): Promise<merchantSession.Log[]>;
         }
     }

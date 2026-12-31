@@ -62,7 +62,7 @@ declare module 'starkbank' {
          * @returns Workspace object with updated attributes
          * 
          */
-        function create(params?: {username: string, name: string, allowedTaxIds?: string[],  user?: Project | Organization | null}): Promise<Workspace>;
+        function create(params?: {username: string, name: string, allowedTaxIds?: string[],  user?: Project | Organization | ApiClient | null}): Promise<Workspace>;
 
         /**
          * 
@@ -80,7 +80,7 @@ declare module 'starkbank' {
          * @returns Workspace object with updated attributes
          * 
          */
-        function get(id: string, params?:{ user?: Project | Organization | null}): Promise<Workspace>;
+        function get(id: string, params?:{ user?: Project | Organization | ApiClient | null}): Promise<Workspace>;
 
         /**
          * 
@@ -105,7 +105,7 @@ declare module 'starkbank' {
             limit?: number | null, 
             username?: string | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<[Workspace[], string | null]>;
 
         /**
@@ -130,7 +130,7 @@ declare module 'starkbank' {
             limit?: number | null, 
             username?: string | null, 
             ids?: string[] | null, 
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Workspace[]>;
 
         /**
@@ -164,7 +164,7 @@ declare module 'starkbank' {
             status?: string,
             picture?: Buffer[],
             pictureType?: string,
-            user?: Project | Organization | null
+            user?: Project | Organization | ApiClient | null
         }): Promise<Workspace>;
     }
 }
